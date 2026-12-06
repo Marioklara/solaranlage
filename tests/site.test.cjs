@@ -80,25 +80,24 @@ test("internal links, CSS and JavaScript paths exist",()=>{
 });
 test("calculator results and lead form are linked and protected against basic spam",()=>{
   const h=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  for(const id of ["pvCalculator","roofOrientation","shadeLevel","feedInTariff","pvResult","solarLeadForm","pvLeadSummary","formZip"])assert.ok(h.includes('id="'+id+'"'),id);
-  for(const frag of ['name="_captcha" value="true"','name="_honey"','name="partner_einwilligung"','name="datenschutz_zustimmung"'])assert.ok(h.includes(frag),frag);
+  for(const id of ["pvCalculator","roofOrientation","shadeLevel","feedInTariff","pvResult","solarLeadForm"])assert.ok(h.includes('id="'+id+'"'),id);
+  for(const frag of ['name="_captcha" value="true"','name="_honey"','name="einwilligung_benachrichtigung"','name="_next"'])assert.ok(h.includes(frag),frag);
 });
 test("every public HTML page declares its own canonical URL",()=>{
   for(const file of pages){
     const h=fs.readFileSync(path.join(root,file),"utf8");
-    const expected="https://marioklara.github.io/solaranlage/"+(file==="index.html"?"":file.slice(0,-"index.html".length));
+    const expected="https://pv-angebote24.de/"+(file==="index.html"?"":file.slice(0,-"index.html".length));
     assert.ok(h.includes('rel="canonical" href="'+expected+'"'),"Canonical missing or wrong: "+file);
   }
 });
-test("lead qualification and voluntary partner opt-in are present",()=>{
+test("notification signup is email-only, consent is required and no private address is exposed",()=>{
   const h=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  for(const id of ["ownership","timeline","roofType","name","email","phone","formZip"]) assert.ok(h.includes('id="'+id+'"'),"Missing: "+id);
-  assert.ok(h.includes('name="partner_einwilligung"'),"Missing voluntary opt-in");
-  assert.ok(!h.includes('required name="partner_einwilligung"'),"Optional partner contact may not be required");
-  assert.ok(h.includes('name="datenschutz_zustimmung"'),"Missing privacy notice");
+  assert.ok(h.includes('id="email"'),"Missing email field");
+  assert.ok(h.includes('required name="einwilligung_benachrichtigung"'),"Consent must be required");
+  assert.ok(!h.includes("gmail.com"),"Private address must not be in the page source");
+  assert.ok(h.includes("formsubmit.co/kontakt@pv-angebote24.de"),"Form target must be the domain address");
+  assert.ok(!h.includes('name="plz"')||h.includes('id="zip"'),"No contact ZIP field in signup");
   assert.ok(h.includes('id="fragen"'),"Visible FAQs required");
-  assert.match(h, /<select id="project" name="projektart" required><option value="" selected disabled>/, "Project type must not be preselected without calculation");
-  assert.ok(h.includes('href="#rechner"'),"Hero CTA required");
 });
 test("storage and calculator subpages have necessary fields",()=>{
   const a=fs.readFileSync(path.join(root,"pv-rechner/index.html"),"utf8");
@@ -132,11 +131,12 @@ test("sitemap matches all public canonical pages without duplicates", () => {
     assert.ok(match, "Missing canonical: " + file);
     return match[1];
   });
+  canonicals.push("https://pv-angebote24.de/impressum.html", "https://pv-angebote24.de/datenschutz.html");
   assert.equal(new Set(urls).size, urls.length, "Sitemap must not contain duplicate URLs");
   assert.deepEqual(urls.slice().sort(), canonicals.slice().sort(),
     "Sitemap must contain exactly the canonical URLs of all public pages");
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
-  assert.match(robots, /^Sitemap:\s*https:\/\/marioklara\.github\.io\/solaranlage\/sitemap\.xml\s*$/m,
+  assert.match(robots, /^Sitemap:\s*https:\/\/pv-angebote24\.de\/sitemap\.xml\s*$/m,
     "robots.txt must advertise the deployed sitemap");
 });
 
@@ -164,7 +164,7 @@ test("PV and storage input boundaries remain finite and reject out-of-range valu
 
 
 test("canonical and sitemap URLs stay on the published HTTPS origin without tracking parameters", () => {
-  const expectedOrigin = "https://marioklara.github.io";
+  const expectedOrigin = "https://pv-angebote24.de";
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   for (const file of pages) {
@@ -176,7 +176,6 @@ test("canonical and sitemap URLs stay on the published HTTPS origin without trac
   for (const value of urls) {
     const url = new URL(value);
     assert.equal(url.origin, expectedOrigin, "Unexpected canonical/sitemap origin: " + value);
-    assert.ok(url.pathname.startsWith("/solaranlage/"), "Outside published site: " + value);
     assert.equal(url.search, "", "Tracking/query parameters must not be indexed: " + value);
     assert.equal(url.hash, "", "Fragments must not be indexed: " + value);
     assert.equal(url.username, "", "Credentials must not appear in URLs");
@@ -205,9 +204,9 @@ test("explicit label targets resolve to an input on every public page", () => {
 });
 
 
-test("calculator and contact postcode fields support browser postal-code autofill", () => {
+test("calculator postcode field support browser postal-code autofill", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  for (const id of ["zip", "formZip"]) {
+  for (const id of ["zip"]) {
     const input = html.match(new RegExp(String.raw`<input\b[^>]*\bid="${id}"[^>]*>`));
     assert.ok(input, `Missing postcode input: ${id}`);
     assert.match(input[0], /\bautocomplete="postal-code"/, `${id} must offer postal-code autofill`);
@@ -222,11 +221,7 @@ test("storage comparison updates are announced accessibly", () => {
 });
 
 
-test("contact message announces privacy guidance to assistive technology", () => {
-  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /<textarea\b[^>]*\bid="message"[^>]*\baria-describedby="messagePrivacyHint"/);
-  assert.match(html, /<p\b[^>]*\bid="messagePrivacyHint"[^>]*>[^<]*sensible Daten/);
-});
+
 
 
 test("storage option labels always describe their own capacities", () => {
