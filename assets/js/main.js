@@ -33,9 +33,9 @@ function calculatePvEstimate(input) {
   }
   const roof = readNumber(input.roof);
   const usage = readNumber(input.usage);
-  const people = readNumber(input.people);
+  const people = input.people === undefined || input.people === "" ? undefined : readNumber(input.people);
   const price = readNumber(input.price);
-  const tariff = input.tariff === undefined ? PV_ASSUMPTIONS.feedInTariff : readNumber(input.tariff);
+  const tariff = (input.tariff === undefined || input.tariff === null || String(input.tariff).trim() === "") ? PV_ASSUMPTIONS.feedInTariff : readNumber(input.tariff);
   const storage = input.storage === true || input.storage === "yes";
   // Unsupported storage values must not silently turn a requested battery into "no battery".
   if (![undefined, true, false, "yes", "no"].includes(input.storage)) {
@@ -49,7 +49,7 @@ function calculatePvEstimate(input) {
   const validRange = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
   if (!validRange(roof, 20, 1000)) return { error: "Bitte eine Dachfläche zwischen 20 und 1.000 m² eingeben." };
   if (!validRange(usage, 1000, 100000)) return { error: "Bitte einen Jahresverbrauch zwischen 1.000 und 100.000 kWh eingeben." };
-  if (!validRange(people, 1, 12) || !Number.isInteger(people)) return { error: "Bitte eine Personenzahl zwischen 1 und 12 eingeben." };
+  if (people !== undefined && (!validRange(people, 1, 12) || !Number.isInteger(people))) return { error: "Bitte eine Personenzahl zwischen 1 und 12 eingeben." };
   if (!validRange(price, 0.1, 2)) return { error: "Bitte einen Strompreis von 0,10 bis 2,00 EUR/kWh eingeben." };
   if (!validRange(tariff, 0, 0.3)) return { error: "Bitte eine Einspeisevergütung zwischen 0 und 0,30 EUR/kWh eingeben." };
   if (zip && !/^\d{5}$/.test(zip)) return { error: "Die Postleitzahl muss aus genau fünf Ziffern bestehen." };
@@ -134,6 +134,8 @@ function renderResult(result, comparison) {
       <p>Geschätzte Jahresproduktion: <strong>${formatNumber(result.annualGeneration)} kWh</strong> · Anteil Eigenversorgung: <strong>${formatNumber(result.autonomyPercent)} %</strong></p>
       <p>Gesparte Stromkosten: ${money(result.savedGridCost)} · angenommene Einspeiseerlöse: ${money(result.feedInRevenue)} · geschätzte laufende Kosten: ${money(result.operatingCost)}/Jahr</p>
       <p>Speicher: ${result.storage ? formatNumber(result.batteryKwh) + " kWh (grobe Startgröße)" : "kein Speicher"} · Rechenwert Einspeisung: ${formatNumber(result.tariff * 100, 2)} ct/kWh</p>
+      ${(result.paybackYears && result.paybackYears > 25) || result.input.usage < 2000 ? '<p class="result-warning">Bei sehr niedrigem Verbrauch oder sehr langer Amortisation lohnt sich eine PV-Anlage oft nur eingeschränkt. Lass dich vor einer Entscheidung fachlich beraten.</p>' : ""}
+      <p class="result-disclaimer">Annahme Einspeisevergütung: 7,70 ct/kWh für kleine Anlagen bis 10 kWp (Stand Dezember 2026; für Inbetriebnahmen bis 31.12.2026, eine Neuregelung ab 2027 ist möglich). Ein Speicher hat eine begrenzte Lebensdauer; ein Austausch ist in der Amortisation nicht eingerechnet.</p>
       <p class="result-disclaimer">* Ohne Finanzierung, Steuern, Förderung, Preisänderungen und größere Reparaturen. Dachstatik, Lastprofil, reale Erträge und tatsächliche Einspeisevergütung müssen geprüft werden. Die PLZ verändert die Ertragsschätzung nicht.</p>
     </div>
     <details class="scenario-compare">
@@ -150,7 +152,7 @@ function renderResult(result, comparison) {
       </table></div>
       <p class="result-disclaimer">Beide Szenarien beruhen auf vereinfachten Durchschnittswerten. Ein Speicher kann die Unabhängigkeit erhöhen, muss aber nicht wirtschaftlicher sein.</p>
     </details>
-    <a class="button result-cta" href="${document.getElementById("solarLeadForm") ? "#anfrage" : "../index.html#anfrage"}">${document.getElementById("solarLeadForm") ? "Berechnung übernehmen und Anfrage stellen" : "Unverbindliche Anfrage stellen"} <span aria-hidden="true">→</span></a>`;
+    <a class="button result-cta" href="${document.getElementById("solarLeadForm") ? "#anfrage" : "../index.html#anfrage"}">${document.getElementById("solarLeadForm") ? "Zur Benachrichtigung anmelden" : "Zur Benachrichtigung anmelden"} <span aria-hidden="true">→</span></a>`;
 }
 
 function calculatePv({ transferToLead = true } = {}) {
@@ -355,4 +357,25 @@ if (typeof document !== "undefined") {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { calculatePvEstimate, calculateStorageOptions, readNumber, PV_ASSUMPTIONS };
+}
+
+
+// German validation messages (browser defaults follow the browser language)
+if (typeof document !== "undefined") {
+  document.addEventListener("invalid", event => {
+    const el = event.target;
+    if (!el || !el.setCustomValidity) return;
+    el.setCustomValidity("");
+    const v = el.validity;
+    let msg = "";
+    if (v.valueMissing) msg = el.type === "checkbox" ? "Bitte bestätige dieses Feld." : "Bitte fülle dieses Feld aus.";
+    else if (v.typeMismatch) msg = el.type === "email" ? "Bitte gib eine gültige E-Mail-Adresse ein." : "Bitte gib einen gültigen Wert ein.";
+    else if (v.patternMismatch) msg = "Bitte prüfe das Format deiner Eingabe.";
+    else if (v.rangeUnderflow || v.rangeOverflow) msg = "Bitte gib einen Wert zwischen " + el.min + " und " + el.max + " ein.";
+    else if (v.stepMismatch) msg = "Bitte gib einen gültigen Wert ein.";
+    if (msg) el.setCustomValidity(msg);
+  }, true);
+  const clearMsg = event => { if (event.target && event.target.setCustomValidity) event.target.setCustomValidity(""); };
+  document.addEventListener("input", clearMsg);
+  document.addEventListener("change", clearMsg);
 }
