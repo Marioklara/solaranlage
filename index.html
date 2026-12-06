@@ -44,12 +44,12 @@
         <div class="trust-row" aria-label="Wichtige Eigenschaften">
           <span>Ohne Registrierung rechnen</span>
           <span>Klare Modellannahmen</span>
-          <span>Anfrage freiwillig</span>
+          <span>Keine Verpflichtung</span>
         </div>
         <div class="hero-highlights" aria-label="Schritte zur ersten PV-Einschätzung">
           <div class="hero-highlight"><strong>01 · Bedarf eingeben</strong><span>Dachfläche und Stromverbrauch angeben</span></div>
           <div class="hero-highlight"><strong>02 · Szenarien vergleichen</strong><span>Mit und ohne Stromspeicher rechnen</span></div>
-          <div class="hero-highlight"><strong>03 · Freiwillig anfragen</strong><span>Keine automatische Partnervermittlung</span></div>
+          <div class="hero-highlight"><strong>03 · Informiert bleiben</strong><span>Optional: E-Mail, sobald Partner starten</span></div>
         </div>
       </div>
     </section>
@@ -68,10 +68,10 @@
             <div><label for="shadeLevel">Verschattung</label><select id="shadeLevel"><option value="low">Gering</option><option value="medium">Mittel</option><option value="high">Stark</option></select></div>
             <div><label for="roofSize">Dachgröße in m²</label><input id="roofSize" type="number" min="20" max="1000" required value="70"></div>
             <div><label for="usage">Stromverbrauch/Jahr in kWh</label><input id="usage" type="number" min="1000" max="100000" required value="4200"></div>
-            <div><label for="people">Anzahl Personen</label><input id="people" type="number" min="1" max="12" step="1" required value="4"></div>
+            
             <div><label for="powerPrice">Strompreis EUR/kWh</label><input id="powerPrice" type="number" min="0.1" max="2" required step="0.01" value="0.35"></div>
             <div><label for="feedInTariff">Angenommene Einspeisevergütung (EUR/kWh)</label><input id="feedInTariff" type="number" min="0" max="0.3" step="0.001" value="0.077"><small class="field-note">Beispielwert für kleine Anlagen (Stand 2026), bei größeren Anlagen und anderen Inbetriebnahmedaten abweichend. <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" target="_blank" rel="noopener noreferrer">Offizielle EEG-Sätze ↗</a></small></div>
-            <div><label for="storageWanted">Speicher gewünscht?</label><select id="storageWanted"><option value="yes">Ja</option><option value="no">Nein</option></select></div>
+            <div><label for="storageWanted">Speicher gewünscht?</label><select id="storageWanted"><option value="no">Nein</option><option value="yes">Ja</option></select></div>
           </div>
           <button class="button" type="submit">Kosten und Ersparnis berechnen</button>
         </form>
@@ -83,12 +83,12 @@
       <div class="container">
         <div class="section-head center">
           <h2>So funktioniert es</h2>
-          <p class="muted">Du erhältst zuerst einen Richtwert. Die Entscheidung über eine Anfrage bleibt vollständig bei dir.</p>
+          <p class="muted">Du erhältst einen unverbindlichen Richtwert. Alles Weitere ist freiwillig.</p>
         </div>
         <div class="grid-3">
           <article class="card"><div class="step-number">1</div><h3>Daten eingeben</h3><p>PLZ, Hausart, Dachgröße und Verbrauch helfen bei der ersten Einschätzung.</p></article>
           <article class="card"><div class="step-number">2</div><h3>Orientierung erhalten</h3><p>Du siehst grobe Kosten, mögliche Ersparnis und eine passende Speichergröße.</p></article>
-          <article class="card"><div class="step-number">3</div><h3>Unverbindlich anfragen</h3><p>Du kannst eine Anfrage schicken. Wir prüfen sie zunächst selbst; eine automatische Vermittlung oder ein Angebot ist noch nicht garantiert.</p></article>
+          <article class="card"><div class="step-number">3</div><h3>Informiert bleiben</h3><p>Trag optional deine E-Mail ein. Wir melden uns, sobald Partnerbetriebe angebunden sind. Aktuell vermitteln wir noch keine Angebote.</p></article>
         </div>
       </div>
     </section>
@@ -125,39 +125,21 @@
 
     <section class="container" id="anfrage">
       <div class="section-head center">
-        <span class="kicker">Nächster Schritt – freiwillig</span>
-        <h2>Dein Solarprojekt unverbindlich anfragen</h2>
-        <p class="muted">Wir erhalten deine Anfrage und prüfen, ob wir bei der Suche nach einem geeigneten Betrieb helfen können. Aktuell sind keine Partnerangebote garantiert. Keine automatische Weitergabe an Solarfirmen.</p>
+        <span class="kicker">Optional</span>
+        <h2>Benachrichtige mich, wenn die Partnerprogramme starten</h2>
+        <p class="muted">PV-Angebot24 vermittelt aktuell noch keine Anfragen an Solarfirmen. Wenn du möchtest, melden wir uns per E-Mail, sobald Partnerbetriebe angebunden sind. Du musst dafür nichts weiter angeben, und es entsteht keine Verpflichtung.</p>
       </div>
       <div class="card">
-        <form action="https://formsubmit.co/alsalehmohammad126@gmail.com" method="POST" id="solarLeadForm">
-          <input type="hidden" id="pvLeadSummary" name="pv_berechnung" value="">
+        <form action="https://formsubmit.co/kontakt@pv-angebote24.de" method="POST" id="solarLeadForm" class="signup-form">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true">
-          <div id="calculatorTransferNotice" class="field-note calculator-transfer" hidden>
-            <strong>Deine übernommenen PV-Angaben</strong>
-            <p id="calculatorTransferDetails"></p>
-            <p>Diese Angaben werden mit deiner Anfrage gesendet. Prüfe sie vor dem Absenden. Name und E-Mail trägst du selbst ein.</p>
-          </div>
-          <div class="form-grid">
-            <div><label for="name">Name (erforderlich)</label><input id="name" name="name" required autocomplete="name"></div>
-            <div><label for="email">E-Mail (erforderlich)</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-            <div><label for="phone">Telefon optional</label><input id="phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></div>
-            <div><label for="formZip">PLZ (erforderlich)</label><input id="formZip" name="plz" required autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}"></div>
-            <div><label for="project">Projektart</label><select id="project" name="projektart" required><option value="" selected disabled>Bitte Projektart auswählen</option><option>Solaranlage mit Speicher</option><option>Solaranlage ohne Speicher</option><option>Stromspeicher nachrüsten</option><option>Wärmepumpe mit PV planen</option></select></div>
-            <div><label for="timeline">Wann möchtest du starten?</label><select id="timeline" name="zeitraum" required><option value="" selected disabled>Bitte auswählen</option><option>innerhalb von 3 Monaten</option><option>in 3 bis 6 Monaten</option><option>später / erst informieren</option></select></div>
-            <div><label for="ownership">Wohnsituation</label><select id="ownership" name="eigentuemer_status" required><option value="" selected disabled>Bitte auswählen</option><option>Ich bin Eigentümer/in</option><option>Ich entscheide mit</option><option>Ich bin Mieter/in</option><option>Ich plane einen Hauskauf</option></select></div>
-            <div><label for="roofType">Dachart</label><select id="roofType" name="dachart"><option value="">Noch nicht bekannt</option><option>Schrägdach</option><option>Flachdach</option><option>Andere Dachform</option></select></div>
-          </div>
-          <br>
-          <label for="message">Nachricht</label>
-          <textarea id="message" name="nachricht" aria-describedby="messagePrivacyHint" maxlength="1500" placeholder="Optional: Dachzustand, geplante Wärmepumpe, E-Auto oder weitere Wünsche"></textarea>
-          <p class="field-note" id="messagePrivacyHint">Pflichtfelder sind mit „erforderlich“ gekennzeichnet. Wir empfehlen, sensible Daten nicht im Freitext mitzuteilen.</p>
-          <label class="checkbox"><input type="checkbox" name="partner_einwilligung" value="Kontakt erwünscht"> <span><strong>Freiwillig:</strong> Ich möchte informiert werden, wenn PV-Angebot24 einen geeigneten Installationsbetrieb für mein Projekt findet. Meine Daten werden dadurch noch nicht an Betriebe weitergegeben. Vor einer möglichen Weitergabe werden Empfänger und Zweck separat mit mir abgestimmt.</span></label>
-          <label class="checkbox"><input type="checkbox" required name="datenschutz_zustimmung" value="Ja"> <span>Ich habe die <a href="datenschutz.html">Datenschutzhinweise</a> zur Verarbeitung meiner Anfrage und zur Nutzung von FormSubmit gelesen. (erforderlich)</span></label>
-          <input type="hidden" name="_subject" value="Neue Solar-Anfrage über PV-Angebot24">
+          <label for="email">Deine E-Mail-Adresse (erforderlich)</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@beispiel.de">
+          <label class="checkbox"><input type="checkbox" required name="einwilligung_benachrichtigung" value="Ja"> <span>Ich möchte per E-Mail benachrichtigt werden, sobald PV-Angebot24 Partnerprogramme startet. Ich habe die <a href="datenschutz.html">Datenschutzhinweise</a> gelesen. Die Einwilligung kann ich jederzeit widerrufen. (erforderlich)</span></label>
+          <input type="hidden" name="_subject" value="PV-Angebot24: Neue Anmeldung zur Benachrichtigung">
           <input type="hidden" name="_captcha" value="true">
-          <button class="button submit-cta" type="submit">Unverbindliche Anfrage senden <span aria-hidden="true">→</span></button>
-          <p class="form-notice">Das Absenden öffnet die externe Verarbeitung über FormSubmit. Es besteht kein Anspruch auf ein Angebot; wir versprechen keine Rückmeldung innerhalb einer bestimmten Frist.</p>
+          <input type="hidden" name="_next" value="https://pv-angebote24.de/danke.html">
+          <button class="button submit-cta" type="submit">Benachrichtige mich <span aria-hidden="true">→</span></button>
+          <p class="form-notice">Es wird nur deine E-Mail-Adresse übermittelt, über den Dienst FormSubmit an den Betreiber. Wir melden uns nicht zu anderen Zwecken und geben deine Daten nicht an Solarfirmen weiter.</p>
         </form>
       </div>
     </section>
@@ -168,28 +150,24 @@
         <h2>Häufige Fragen zur Solaranlage</h2>
       </div>
       <div class="faq-stack">
-        <details class="faq-item"><summary>Ist der PV-Rechner kostenlos?</summary><p>Ja. Du kannst die Modellrechnung ohne Registrierung nutzen. Erst beim freiwilligen Anfrageformular werden Kontaktdaten benötigt.</p></details>
-        <details class="faq-item"><summary>Bekomme ich sofort ein Angebot von einer Solarfirma?</summary><p>Nein. Die Berechnung ersetzt kein Installationsangebot. PV-Angebot24 sammelt derzeit Anfragen; angeschlossene Solarfirmen und ein automatischer Angebotsvergleich sind noch nicht verfügbar.</p></details>
+        <details class="faq-item"><summary>Ist der PV-Rechner kostenlos?</summary><p>Ja. Du kannst die Modellrechnung ohne Registrierung nutzen. Nur wenn du benachrichtigt werden möchtest, brauchen wir deine E-Mail-Adresse.</p></details>
+        <details class="faq-item"><summary>Bekomme ich sofort ein Angebot von einer Solarfirma?</summary><p>Nein. Die Berechnung ersetzt kein Installationsangebot. PV-Angebot24 vermittelt aktuell nicht. Angeschlossene Solarfirmen und ein automatischer Angebotsvergleich sind noch nicht verfügbar.</p></details>
         <details class="faq-item"><summary>Was beeinflusst den Preis einer PV-Anlage?</summary><p>Zum Beispiel Anlagenleistung, Dachzustand, Gerüst, Elektroinstallation, Speicher und Zählerschrank. Der Rechner berücksichtigt diese Faktoren nur vereinfacht. <a href="solaranlage-kosten/">Mehr zu Kosten lesen</a>.</p></details>
-        <details class="faq-item"><summary>Was passiert mit meinen Kontaktdaten?</summary><p>Sie gehen über FormSubmit zur Bearbeitung deiner Anfrage an den Betreiber. Eine Weitergabe an Solarfirmen erfolgt nicht automatisch. <a href="datenschutz.html">Details zum Datenschutz</a>.</p></details>
+        <details class="faq-item"><summary>Was passiert mit meinen Kontaktdaten?</summary><p>Wenn du dich zur Benachrichtigung anmeldest, geht nur deine E-Mail-Adresse über FormSubmit an den Betreiber. Eine Weitergabe an Solarfirmen erfolgt nicht. <a href="datenschutz.html">Details zum Datenschutz</a>.</p></details>
       </div>
     </section>
     <section class="band"><div class="container two-up-info">
-      <article><h2>Transparente Vermittlung</h2><p>PV-Angebot24 ist eine unabhängige Informations- und Anfrageseite, kein Installationsbetrieb. Zukünftig können für vermittelte Kontakte Vergütungen entstehen. Aktuell sind keine bezahlten Partner oder Tracking-Links eingebunden.</p></article>
-      <article><h2>Datensparsam geplant</h2><p>Der Rechner funktioniert ohne Konto. Keine Werbe- oder Analyse-Cookies im aktuellen Code. Für Anfragen wird FormSubmit als externer Dienst verwendet; die Angaben dazu müssen vor dem Live-Start rechtlich geprüft werden.</p></article>
+      <article><h2>Transparente Vermittlung</h2><p>PV-Angebot24 ist ein unabhängiges Informations- und Vermittlungsangebot, kein Installationsbetrieb. Zukünftig können für vermittelte Kontakte Vergütungen entstehen. Aktuell sind keine bezahlten Partner oder Tracking-Links eingebunden.</p></article>
+      <article><h2>Datensparsam geplant</h2><p>Der Rechner funktioniert ohne Konto. Keine Werbe- oder Analyse-Cookies im aktuellen Code. Für die optionale E-Mail-Benachrichtigung wird FormSubmit als externer Dienst verwendet. Details stehen in der Datenschutzerklärung.</p></article>
     </div></section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>© 2026 PV-Angebot24</div>
-      <div><a href="#anfrage">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+      <div><a href="mailto:kontakt@pv-angebote24.de">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
     </div>
   </footer>
 
-  <section class="container" id="impressum">
-    <p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutzerklärung</a></p>
-  </section>
-  <section id="datenschutz"></section>
 </body>
 </html>
