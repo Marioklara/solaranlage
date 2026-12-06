@@ -144,74 +144,10 @@ async function main() {
   assert.ok(await page.locator("#storageResult tr").count()>=2,"Corrected input restores recommendations");
 
   await page.goto(origin+"/");
-  // Initial example preview must not silently become part of a real inquiry.
-  assert.match(await page.locator("#pvResult").innerText(),/Orientierende PV-Größe/,"Initial example preview remains available");
-  assert.equal(await page.locator("#pvLeadSummary").inputValue(),"","No example calculation is attached before an explicit submit");
-  assert.equal(await page.locator("#calculatorTransferDetails").innerText(),"","No inherited preview details before consent to transfer");
-  assert.equal(await page.locator("#pvResult").evaluate(e => document.activeElement === e),false,"Initial example preview must not steal keyboard focus");
-  assert.equal(await page.locator("#calculatorTransferNotice").isHidden(),true,"No transfer notice before the visitor calculates");
-  assert.equal(await page.locator("#formZip").inputValue(),"","Contact ZIP starts empty");
-  assert.equal(await page.locator("#project").inputValue(),"","No project type is silently preselected");
-  await page.locator(".result-cta").click();
-  assert.equal(await page.locator("#formZip").inputValue(),await page.locator("#zip").inputValue(),"Explicit preview adoption transfers the ZIP");
-  assert.equal(await page.locator("#project").inputValue(),"Solaranlage mit Speicher","Explicit preview adoption transfers the project");
-  assert.match(await page.locator("#pvLeadSummary").inputValue(),/PV etwa/,"Explicit preview adoption attaches calculation");
-  assert.equal(await page.locator("#calculatorTransferDetails").innerText(),
-    await page.locator("#pvLeadSummary").inputValue(),"Visitors see exactly the calculation transmitted with their inquiry");
-  assert.equal(await page.locator("#calculatorTransferNotice").isVisible(),true,"Adoption is disclosed");
-  assert.equal(await page.locator("#name").evaluate(e=>document.activeElement===e),true,"Adoption focuses the first contact field");
-  await page.locator("#formZip").fill("68159");
-  await page.locator("#project").selectOption("Wärmepumpe mit PV planen");
-  await page.locator(".result-cta").click();
-  assert.equal(await page.locator("#formZip").inputValue(),"68159","Adoption preserves manually chosen ZIP");
-  assert.equal(await page.locator("#project").inputValue(),"Wärmepumpe mit PV planen","Adoption preserves manually chosen project");
-  await page.goto(origin+"/");
-  await page.locator("#zip").fill("68723");
-  await page.locator('#pvCalculator button[type="submit"]').click();
-  assert.equal(await page.locator("#formZip").inputValue(),"68723","ZIP transfers to lead form");
-  assert.equal(await page.locator("#project").inputValue(),"Solaranlage mit Speicher","Valid calculation sets a matching project type");
-  await page.locator("#zip").fill("69115");
-  assert.equal(await page.locator("#formZip").inputValue(),"","Outdated auto-filled contact ZIP is cleared before recalculation");
-  assert.equal(await page.locator("#project").inputValue(),"","Outdated auto-filled project type is cleared before recalculation");
-  await page.locator('#pvCalculator button[type="submit"]').click();
-  assert.equal(await page.locator("#formZip").inputValue(),"69115","Recalculation updates the automatically transferred ZIP");
-  assert.equal(await page.locator("#project").inputValue(),"Solaranlage mit Speicher","Recalculation restores a matching project type");
-  await page.locator("#formZip").fill("68159");
-  await page.locator("#zip").fill("68723");
-  assert.equal(await page.locator("#formZip").inputValue(),"68159","Editing calculator must preserve manually entered contact ZIP");
-  await page.locator('#pvCalculator button[type="submit"]').click();
-  assert.equal(await page.locator("#formZip").inputValue(),"68159","Manual contact ZIP must not be overwritten");
-  await page.locator("#formZip").fill("");
-  await page.locator('#pvCalculator button[type="submit"]').click();
-  assert.equal(await page.locator("#formZip").inputValue(),"68723","Empty contact ZIP can be filled by recalculation");
-  assert.ok((await page.locator("#pvLeadSummary").inputValue()).includes("PV etwa"),"PV data transfers");
-  await page.locator('#solarLeadForm input[name="name"]').fill("Testperson");
-  await page.locator('#solarLeadForm input[name="email"]').fill("test@example.org");
-  assert.equal(await page.locator("#solarLeadForm").evaluate(f=>f.checkValidity()),false,"Consent is required");
-  await page.locator("#ownership").selectOption({label:"Ich bin Eigentümer/in"});
-  await page.locator("#timeline").selectOption({label:"innerhalb von 3 Monaten"});
-  await page.locator('input[name="datenschutz_zustimmung"]').check();
-  assert.equal(await page.locator("#solarLeadForm").evaluate(f=>f.checkValidity()),true,"Required fields and privacy notice accepted");
-  assert.equal(await page.locator('input[name="partner_einwilligung"]').isChecked(),false,"Partner contact opt-in is voluntary");
-  await page.locator("#roofSize").fill("75");
-  assert.equal(await page.locator("#formZip").inputValue(),"","Editing non-ZIP calculator inputs also clears stale auto-filled contact ZIP");
-  assert.equal(await page.locator("#pvLeadSummary").inputValue(),"","Stale calculator values must be cleared when input changes");
-  assert.equal(await page.locator("#calculatorTransferDetails").innerText(),"","Stale visible calculation is cleared");
-  assert.equal(await page.locator("#calculatorTransferNotice").isHidden(),true,"Stale calculation notice is hidden");
-  assert.equal(await page.locator("#pvResult").innerText(),"Eingaben geändert. Bitte erneut berechnen.","Lead form must not show an outdated PV result");
-  assert.equal(await page.locator(".scenario-compare").count(),0,"Outdated scenario comparison is removed until recalculation");
-  await page.locator('#pvCalculator button[type="submit"]').click();
-  assert.ok((await page.locator("#pvLeadSummary").inputValue()).includes("Dach 75"),"New results transfer after recomputation");
-  // Recalculation may update an automatically chosen project, never a visitor's choice.
-  await page.locator("#storageWanted").selectOption("no");
-  await page.locator('#pvCalculator button[type="submit"]').click();
-  assert.equal(await page.locator("#project").inputValue(),"Solaranlage ohne Speicher","Automatic project tracks a new calculation");
-  await page.locator("#project").selectOption("Wärmepumpe mit PV planen");
-  await page.locator("#storageWanted").selectOption("yes");
-  await page.locator('#pvCalculator button[type="submit"]').click();
-  assert.equal(await page.locator("#project").inputValue(),"Wärmepumpe mit PV planen","Manual project selection survives recalculation");
-  await page.locator("#roofSize").fill("80");
-  assert.equal(await page.locator("#project").inputValue(),"Wärmepumpe mit PV planen","Manual project selection also survives input changes");
+  // The lead form is now an email-only notification signup. The calculator does not transfer data to it.
+  assert.equal(await page.locator("#solarLeadForm input[name='email']").count(),1,"Signup has an email field");
+  assert.equal(await page.locator("#solarLeadForm input").evaluateAll(els=>els.filter(e=>e.type!=="hidden"&&e.name!=="_honey").length),2,"Signup collects only email plus consent");
+  assert.equal(await page.locator("#solarLeadForm").evaluate(f=>f.checkValidity()),false,"Consent and email are required");
   assert.equal(await page.locator("#fragen details").count(),4,"Visible FAQ must be available");
   // Do not submit form: external FormSubmit delivery and privacy cannot be tested synthetically.
   // Desktop navigation, no-storage scenario and all 12 published pages.
