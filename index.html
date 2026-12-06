@@ -153,7 +153,7 @@
           <textarea id="message" name="nachricht" aria-describedby="messagePrivacyHint" maxlength="1500" placeholder="Optional: Dachzustand, geplante Wärmepumpe, E-Auto oder weitere Wünsche"></textarea>
           <p class="field-note" id="messagePrivacyHint">Pflichtfelder sind mit „erforderlich“ gekennzeichnet. Wir empfehlen, sensible Daten nicht im Freitext mitzuteilen.</p>
           <label class="checkbox"><input type="checkbox" name="partner_einwilligung" value="Kontakt erwünscht"> <span><strong>Freiwillig:</strong> Ich möchte informiert werden, wenn PV-Angebot24 einen geeigneten Installationsbetrieb für mein Projekt findet. Meine Daten werden dadurch noch nicht an Betriebe weitergegeben. Vor einer möglichen Weitergabe werden Empfänger und Zweck separat mit mir abgestimmt.</span></label>
-          <label class="checkbox"><input type="checkbox" required name="datenschutz_zustimmung" value="Ja"> <span>Ich habe die <a href="#datenschutz">Datenschutzhinweise</a> zur Verarbeitung meiner Anfrage und zur Nutzung von FormSubmit gelesen. (erforderlich)</span></label>
+          <label class="checkbox"><input type="checkbox" required name="datenschutz_zustimmung" value="Ja"> <span>Ich habe die <a href="datenschutz.html">Datenschutzhinweise</a> zur Verarbeitung meiner Anfrage und zur Nutzung von FormSubmit gelesen. (erforderlich)</span></label>
           <input type="hidden" name="_subject" value="Neue Solar-Anfrage über PV-Angebot24">
           <input type="hidden" name="_captcha" value="true">
           <button class="button submit-cta" type="submit">Unverbindliche Anfrage senden <span aria-hidden="true">→</span></button>
@@ -171,7 +171,7 @@
         <details class="faq-item"><summary>Ist der PV-Rechner kostenlos?</summary><p>Ja. Du kannst die Modellrechnung ohne Registrierung nutzen. Erst beim freiwilligen Anfrageformular werden Kontaktdaten benötigt.</p></details>
         <details class="faq-item"><summary>Bekomme ich sofort ein Angebot von einer Solarfirma?</summary><p>Nein. Die Berechnung ersetzt kein Installationsangebot. PV-Angebot24 sammelt derzeit Anfragen; angeschlossene Solarfirmen und ein automatischer Angebotsvergleich sind noch nicht verfügbar.</p></details>
         <details class="faq-item"><summary>Was beeinflusst den Preis einer PV-Anlage?</summary><p>Zum Beispiel Anlagenleistung, Dachzustand, Gerüst, Elektroinstallation, Speicher und Zählerschrank. Der Rechner berücksichtigt diese Faktoren nur vereinfacht. <a href="solaranlage-kosten/">Mehr zu Kosten lesen</a>.</p></details>
-        <details class="faq-item"><summary>Was passiert mit meinen Kontaktdaten?</summary><p>Sie gehen über FormSubmit zur Bearbeitung deiner Anfrage an den Betreiber. Eine Weitergabe an Solarfirmen erfolgt nicht automatisch. <a href="#datenschutz">Details zum Datenschutz</a>.</p></details>
+        <details class="faq-item"><summary>Was passiert mit meinen Kontaktdaten?</summary><p>Sie gehen über FormSubmit zur Bearbeitung deiner Anfrage an den Betreiber. Eine Weitergabe an Solarfirmen erfolgt nicht automatisch. <a href="datenschutz.html">Details zum Datenschutz</a>.</p></details>
       </div>
     </section>
     <section class="band"><div class="container two-up-info">
@@ -183,20 +183,13 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>© 2026 PV-Angebot24</div>
-      <div><a href="#anfrage">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div>
+      <div><a href="#anfrage">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
     </div>
   </footer>
 
   <section class="container" id="impressum">
-    <h2>Impressum</h2>
-    <p>Betreiber: Mohammad Al-Saleh<br>ladungsfähige Anschrift: Peter-Glaser-Str. 10, 68723 Oftersheim<br>E-Mail: alsalehmohammad126@gmail.com</p>
-    <p class="muted">Je nach endgültigem Geschäftsmodell können zusätzliche Pflichtangaben erforderlich sein, zum Beispiel Umsatzsteuer-ID, Aufsichtsbehörde oder Angaben zu Partnervermittlung.</p>
+    <p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutzerklärung</a></p>
   </section>
-  <section class="container" id="datenschutz">
-    <h2>Datenschutzerklärung</h2>
-    <p>Der Rechner ist ohne Benutzerkonto nutzbar. Wenn du eine Anfrage sendest, verarbeitet der Betreiber die von dir eingegebenen Kontaktdaten sowie Projektangaben (Name, E-Mail, PLZ, optional Telefonnummer, Eigentümerstatus, Dachart, Zeitplanung, Nachricht und gegebenenfalls PV-Rechenergebnis). Die Übermittlung erfolgt über den externen Dienst FormSubmit; dabei können Daten außerhalb der EU verarbeitet werden. Das Formular wird nicht automatisch an Solarfirmen weitergeleitet.</p>
-    <p><strong>Bitte beachten:</strong> Diese Hinweise sind vorläufig. Vor dem öffentlichen Produktivbetrieb müssen Rechtsgrundlage, verantwortliche Stelle, Kontaktwege für Betroffenenrechte, Aufbewahrungs- und Löschfristen, FormSubmit-Vertragslage und mögliche Auslandsübermittlungen überprüft und ergänzt werden. Vor einer Datenweitergabe an konkrete Solarbetriebe ist eine gesonderte Prüfung und transparente Information erforderlich.</p>
-    <p>Aktuell werden keine Analytics-Dienste, keine Werbe-Cookies und keine Affiliate-Tracking-Skripte geladen. Wenn solche Dienste später eingesetzt werden, müssen Datenschutzhinweise und Einwilligung entsprechend erweitert werden.</p>
-  </section>
+  <section id="datenschutz"></section>
 </body>
 </html>
