@@ -134,7 +134,7 @@ function renderResult(result, comparison) {
       <p>Geschätzte Jahresproduktion: <strong>${formatNumber(result.annualGeneration)} kWh</strong> · Anteil Eigenversorgung: <strong>${formatNumber(result.autonomyPercent)} %</strong></p>
       <p>Gesparte Stromkosten: ${money(result.savedGridCost)} · angenommene Einspeiseerlöse: ${money(result.feedInRevenue)} · geschätzte laufende Kosten: ${money(result.operatingCost)}/Jahr</p>
       <p>Speicher: ${result.storage ? formatNumber(result.batteryKwh) + " kWh (grobe Startgröße)" : "kein Speicher"} · Rechenwert Einspeisung: ${formatNumber(result.tariff * 100, 2)} ct/kWh</p>
-      ${(result.paybackYears && result.paybackYears > 25) || result.input.usage < 2000 ? '<p class="result-warning">Bei sehr niedrigem Verbrauch oder sehr langer Amortisation lohnt sich eine PV-Anlage oft nur eingeschränkt. Lass dich vor einer Entscheidung fachlich beraten.</p>' : ""}
+      ${(result.paybackYears && result.paybackYears > 25) || result.input.usage < 2000 ? '<p class="result-warning">Bei sehr niedrigem Verbrauch oder sehr langer Amortisation lohnt sich eine PV-Anlage oft nur eingeschränkt. Lassen Sie sich vor einer Entscheidung fachlich beraten.</p>' : ""}
       <p class="result-disclaimer">Annahme Einspeisevergütung: 7,70 ct/kWh für kleine Anlagen bis 10 kWp (Stand Dezember 2026; für Inbetriebnahmen bis 31.12.2026, eine Neuregelung ab 2027 ist möglich). Ein Speicher hat eine begrenzte Lebensdauer; ein Austausch ist in der Amortisation nicht eingerechnet.</p>
       <p class="result-disclaimer">* Ohne Finanzierung, Steuern, Förderung, Preisänderungen und größere Reparaturen. Dachstatik, Lastprofil, reale Erträge und tatsächliche Einspeisevergütung müssen geprüft werden. Die PLZ verändert die Ertragsschätzung nicht.</p>
     </div>
@@ -368,11 +368,11 @@ if (typeof document !== "undefined") {
     el.setCustomValidity("");
     const v = el.validity;
     let msg = "";
-    if (v.valueMissing) msg = el.type === "checkbox" ? "Bitte bestätige dieses Feld." : "Bitte fülle dieses Feld aus.";
-    else if (v.typeMismatch) msg = el.type === "email" ? "Bitte gib eine gültige E-Mail-Adresse ein." : "Bitte gib einen gültigen Wert ein.";
-    else if (v.patternMismatch) msg = "Bitte prüfe das Format deiner Eingabe.";
-    else if (v.rangeUnderflow || v.rangeOverflow) msg = "Bitte gib einen Wert zwischen " + el.min + " und " + el.max + " ein.";
-    else if (v.stepMismatch) msg = "Bitte gib einen gültigen Wert ein.";
+    if (v.valueMissing) msg = el.type === "checkbox" ? "Bitte bestätigen Sie dieses Feld." : "Bitte füllen Sie dieses Feld aus.";
+    else if (v.typeMismatch) msg = el.type === "email" ? "Bitte geben Sie eine gültige E-Mail-Adresse ein." : "Bitte geben Sie einen gültigen Wert ein.";
+    else if (v.patternMismatch) msg = "Bitte prüfen Sie das Format Ihrer Eingabe.";
+    else if (v.rangeUnderflow || v.rangeOverflow) msg = "Bitte geben Sie einen Wert zwischen " + el.min + " und " + el.max + " ein.";
+    else if (v.stepMismatch) msg = "Bitte geben Sie einen gültigen Wert ein.";
     if (msg) el.setCustomValidity(msg);
   }, true);
   const clearMsg = event => { if (event.target && event.target.setCustomValidity) event.target.setCustomValidity(""); };
