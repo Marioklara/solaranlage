@@ -1,0 +1,9 @@
+/* Nur Wärmepumpenseite: keine Änderungen am gemeinsamen Stylesheet. */
+.hp-page .hp-kicker { display:block; font-size:14px; font-weight:800; color:#d5e6de; margin-bottom:14px; }
+.hp-page #hp-rechner .card { max-width:1080px; margin:0 auto; }
+.hp-page #hpCalculator .button { margin-top:18px; }
+.hp-page #hpCalculator .button:disabled { opacity:.65; cursor:not-allowed; }
+.hp-page .hp-source { margin-top:20px; }
+.hp-page .result-disclaimer { margin:18px 0 0; }
+.hp-page #hpResult:focus { outline:3px solid var(--green-dark); outline-offset:3px; }
+.hp-page .nav-links [aria-current="page"] { text-decoration:underline; }
