@@ -2,26 +2,74 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wärmepumpenrechner: Kosten und Stromverbrauch | PV-Angebote24</title>
+  <meta name="description" content="Berechnen Sie unverbindlich Stromverbrauch, Heizkosten und mögliche Ersparnis einer Wärmepumpe im Vergleich zu Gas oder Öl.">
   <link rel="canonical" href="https://pv-angebote24.de/waermepumpe/">
   <meta name="theme-color" content="#0d5f47">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wärmepumpe und Solaranlage: Kosten, Förderung, Vergleich</title>
-  <meta name="description" content="Wärmepumpe mit Photovoltaik planen: Luft-Wasser-Wärmepumpe, Erdwärmepumpe, Kosten, Förderung und Angebotsvergleich.">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/waermepumpe.css">
   <script defer src="../assets/js/main.js"></script>
+  <script defer src="../assets/js/waermepumpe.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="1ea86478-2775-47fd-967f-9a1cbf9c35ab"></script>
 </head>
-<body>
-  <header class="site-header"><nav class="nav"><a class="logo" href="../index.html">PV-Angebote<span>24</span></a><button class="nav-toggle" type="button" aria-controls="nav-main" aria-expanded="false" aria-label="Navigation öffnen">☰ Menü</button><div class="nav-links" id="nav-main"><a href="../pv-rechner/">PV-Rechner</a><a href="../solaranlage-kosten/">Kosten</a><a href="../stromspeicher/">Stromspeicher</a><a href="../solar-foerderung/">Förderung</a></div><a class="nav-cta" href="../index.html#anfrage">Zur Benachrichtigung anmelden</a></nav></header>
+<body class="hp-page">
+  <a class="skip-link" href="#hp-rechner">Direkt zum Wärmepumpenrechner</a>
+  <header class="site-header"><nav class="nav" aria-label="Hauptnavigation"><a class="logo" href="../index.html">PV-Angebote<span>24</span></a><button class="nav-toggle" type="button" aria-controls="nav-main" aria-expanded="false" aria-label="Navigation öffnen">☰ Menü</button><div class="nav-links" id="nav-main"><a href="../pv-rechner/">PV-Rechner</a><a href="../stromspeicher/">Stromspeicher</a><a href="./" aria-current="page">Wärmepumpe</a><a href="#hp-foerderung">Heizungsförderung</a></div><a class="nav-cta" href="#hp-rechner">Heizkosten berechnen</a></nav></header>
   <main>
-    <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Start</a> / Wärmepumpe</div><h1>Wärmepumpe und Solaranlage gemeinsam planen</h1><p>Eine Wärmepumpe erhöht den Stromverbrauch, kann aber sehr gut mit Photovoltaik kombiniert werden. Wichtig ist eine realistische Gesamtplanung.</p></div></section>
-    <section class="container grid-2">
-      <article class="card"><h2>Luft-Wasser-Wärmepumpe</h2><p>Häufige Lösung für Bestandsgebäude und Neubauten. Sie nutzt Außenluft, ist vergleichsweise gut nachrüstbar und braucht eine saubere Heizlastberechnung.</p></article>
-      <article class="card"><h2>Erdwärmepumpe</h2><p>Oft effizient, aber aufwendiger wegen Bohrung oder Kollektorfläche. Genehmigung, Grundstück und Kosten müssen früh geprüft werden.</p></article>
-      <article class="card"><h2>Kosten</h2><p>Die Kosten hängen von Gebäudezustand, Heizflächen, Hydraulik, Warmwasser und Montageaufwand ab. PV kann Betriebskosten senken, ersetzt aber keine Heizungsplanung.</p></article>
-      <article class="card"><h2>Förderung</h2><p>Förderbedingungen ändern sich. Vor Auftragserteilung sollten aktuelle Programme und technische Mindestanforderungen geprüft werden.</p></article>
+    <section class="page-hero"><div class="container">
+      <span class="hp-kicker">Heizung planen · Unabhängige Modellrechnung</span>
+      <h1>Was kostet eine Wärmepumpe für Ihr Haus?</h1>
+      <p>Vergleichen Sie Ihre bisherige Gas- oder Ölheizung mit einer Wärmepumpe. Schätzen Sie Stromverbrauch, jährliche Heizkosten und mögliche Einsparungen – ohne Photovoltaik und ohne Registrierung.</p>
+      <a class="button" href="#hp-rechner">Kostenlos berechnen</a>
+    </div></section>
+    <section class="container" id="hp-rechner">
+      <div class="section-head center"><h2>Wärmepumpenrechner</h2><p class="muted">Alle voreingestellten Zahlen sind frei änderbare Beispielwerte, keine aktuellen Marktpreise. Rechnen Sie mit Ihren eigenen Verbrauchsdaten, Tarifen und Angeboten.</p></div>
+      <div class="card">
+        <form id="hpCalculator" autocomplete="off">
+          <div class="form-grid">
+            <div><label for="hp-fuel">Bisherige Heizung</label><select id="hp-fuel" name="fuel"><option value="gas">Gasheizung</option><option value="oil">Ölheizung</option></select></div>
+            <div><label for="hp-consumption">Bisheriger Gas- oder Ölverbrauch (kWh/Jahr)</label><input id="hp-consumption" name="consumption" type="number" min="1000" max="100000" step="1" value="20000" required aria-describedby="note-consumption"><small class="field-note" id="note-consumption">Bei Heizöl: Liter × ca. 10 kWh/Liter. Nutzen Sie möglichst den Durchschnitt mehrerer Jahre.</small></div>
+            <div><label for="hp-efficiency">Nutzungsgrad der bisherigen Heizung (%)</label><input id="hp-efficiency" name="efficiency" type="number" min="30" max="100" step="1" value="90" required aria-describedby="note-efficiency"><small class="field-note" id="note-efficiency">Beispielannahme; der tatsächliche Jahresnutzungsgrad hängt von Ihrer Heizung ab.</small></div>
+            <div><label for="hp-jaz">Erwartete Jahresarbeitszahl (JAZ)</label><input id="hp-jaz" name="jaz" type="number" min="1" max="7" step="0.1" value="3" required aria-describedby="note-jaz"><small class="field-note" id="note-jaz">Verhältnis von abgegebener Wärme zu benötigtem Strom. Lassen Sie den Wert fachlich prüfen.</small></div>
+            <div><label for="hp-fuelPrice">Gas- oder Ölpreis (EUR/kWh)</label><input id="hp-fuelPrice" name="fuelPrice" type="number" min="0.01" max="2" step="0.001" value="0.12" required aria-describedby="note-fuelPrice"><small class="field-note" id="note-fuelPrice">Bei Heizöl: Preis je Liter durch ca. 10 teilen.</small></div>
+            <div><label for="hp-electricityPrice">Wärmepumpen-Strompreis (EUR/kWh)</label><input id="hp-electricityPrice" name="electricityPrice" type="number" min="0.01" max="2" step="0.001" value="0.3" required aria-describedby="note-electricityPrice"><small class="field-note" id="note-electricityPrice">Arbeitspreis einschließlich Steuern; Grundpreis separat eintragen.</small></div>
+            <div><label for="hp-oldFixed">Bisherige Fixkosten (EUR/Jahr)</label><input id="hp-oldFixed" name="oldFixed" type="number" min="0" max="10000" step="1" value="300" required aria-describedby="note-oldFixed"><small class="field-note" id="note-oldFixed">Zum Beispiel Grundpreis, Wartung und Schornsteinfeger.</small></div>
+            <div><label for="hp-newFixed">Neue Fixkosten (EUR/Jahr)</label><input id="hp-newFixed" name="newFixed" type="number" min="0" max="10000" step="1" value="200" required aria-describedby="note-newFixed"><small class="field-note" id="note-newFixed">Zum Beispiel zusätzlicher Zähler, Grundpreis und Wartung.</small></div>
+            <div><label for="hp-investment">Gesamtkosten der Wärmepumpe (EUR)</label><input id="hp-investment" name="investment" type="number" min="1000" max="150000" step="1" value="30000" required aria-describedby="note-investment"><small class="field-note" id="note-investment">Beispielwert, einschließlich Montage und notwendiger Nebenarbeiten.</small></div>
+            <div><label for="hp-subsidy">Angenommener Zuschuss (EUR)</label><input id="hp-subsidy" name="subsidy" type="number" min="0" max="150000" step="1" value="0" required aria-describedby="note-subsidy"><small class="field-note" id="note-subsidy">Nur einen selbst geprüften Betrag eingeben. Keine automatische Förderberechnung.</small></div>
+          </div>
+          <button class="button" type="submit" disabled>Heizkosten und Ersparnis berechnen</button>
+          <noscript><p>Bitte aktivieren Sie JavaScript, um den Rechner zu verwenden.</p></noscript>
+        </form>
+        <div id="hpResult" class="result-box" role="status" aria-live="polite" tabindex="-1">Geben Sie Ihre Werte ein und starten Sie die Berechnung.</div>
+        <p class="field-note">Die Rechnerwerte werden im Browser verarbeitet. Sie werden nicht an ein Kontaktformular übergeben. Die bestehende Reichweitenmessung wird in der Datenschutzerklärung beschrieben.</p>
+      </div>
     </section>
-    <section class="band"><div class="container"><h2>Angebotsvergleich für Wärmepumpe und PV</h2><p>Vergleichen Sie nicht nur Anschaffungskosten, sondern Jahresarbeitszahl, Heizlast, Stromtarif, PV-Eigenverbrauch, Speicherstrategie und Service. Für die PV-Seite hilft der <a href="../pv-rechner/">PV-Rechner</a>.</p></div></section>
+    <section class="band"><div class="container">
+      <div class="section-head"><h2>So funktioniert die Berechnung</h2><p>Die Modellrechnung verwendet dieselbe geschätzte Nutzwärmemenge für beide Heizsysteme.</p></div>
+      <div class="grid-3">
+        <article class="card"><div class="step-number">1</div><h3>Wärmebedarf</h3><p>Bisheriger Brennstoffverbrauch × Nutzungsgrad der alten Heizung.</p></article>
+        <article class="card"><div class="step-number">2</div><h3>Stromverbrauch</h3><p>Wärmebedarf ÷ Jahresarbeitszahl der Wärmepumpe.</p></article>
+        <article class="card"><div class="step-number">3</div><h3>Heizkostenvergleich</h3><p>Energiekosten plus jährliche Fixkosten für jede Heizung. Eine einfache Amortisation wird nur bei positiver Ersparnis ausgewiesen.</p></article>
+      </div>
+      <p class="hp-source"><a href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/kosten-und-foerderung-womit-muss-ich-bei-einer-waermepumpe-rechnen-113967">Grundlagen zu Kosten und Stromverbrauch bei der Verbraucherzentrale</a></p>
+    </div></section>
+    <section class="container" id="hp-technik"><div class="section-head"><h2>Welche Wärmepumpe passt zu Ihrem Gebäude?</h2></div>
+      <div class="grid-2">
+        <article class="card"><h3>Luft-Wasser-Wärmepumpe</h3><p>Nutzt Außenluft. Prüfen Sie Aufstellort, Schallschutz, Heizflächen und erforderliche Vorlauftemperatur.</p></article>
+        <article class="card"><h3>Sole-Wasser-Wärmepumpe</h3><p>Nutzt Erdwärme. Erdbohrungen oder Kollektoren, Grundstück und mögliche Genehmigungen beeinflussen den Aufwand.</p></article>
+        <article class="card"><h3>Anschaffung und Betrieb</h3><p>Vergleichen Sie vollständige Angebote einschließlich Montage, notwendiger Elektroarbeiten, Warmwasserbereitung und Anpassungen der Heizungsanlage.</p></article>
+        <article class="card"><h3>Heizlast fachlich prüfen</h3><p>Der Jahresverbrauch allein reicht nicht aus, um die notwendige Heizleistung in kW zu bestimmen. Lassen Sie Heizlast und Eignung des Gebäudes durch einen Fachbetrieb prüfen.</p></article>
+      </div>
+    </section>
+    <section class="band" id="hp-foerderung"><div class="container"><h2>Förderung für Wärmepumpen</h2><p>Für geeignete Heizungstauschvorhaben in Deutschland kommt unter anderem die KfW-Heizungsförderung für Privatpersonen (458) in Betracht. Die Voraussetzungen, förderfähigen Kosten und Antragsregeln hängen vom Vorhaben und den geltenden Förderbedingungen ab.</p><p>Prüfen Sie die Bedingungen und die erforderliche Reihenfolge von Vertrag, Antrag und Vorhabenbeginn vor einer verbindlichen Beauftragung.</p><a class="button secondary" href="https://www.kfw.de/inlandsfoerderung/Heizungsf%C3%B6rderung/">Offizielle Heizungsförderung der KfW</a></div></section>
+    <section class="container" id="hp-fragen"><div class="section-head center"><h2>Häufige Fragen</h2></div><div class="faq-stack">
+      <details class="faq-item"><summary>Funktioniert der Rechner ohne Solaranlage?</summary><p>Ja. Der Wärmepumpenrechner berücksichtigt ausschließlich die Heizung und ihren Strombedarf. Der PV-Rechner ist unabhängig davon.</p></details>
+      <details class="faq-item"><summary>Sind Wärmepumpen immer günstiger?</summary><p>Nein. Strompreis, Effizienz, Investition und bisherige Heizkosten bestimmen das Ergebnis. Der Rechner zeigt auch mögliche Mehrkosten an.</p></details>
+      <details class="faq-item"><summary>Ist der Zuschuss garantiert?</summary><p>Nein. Die eingegebene Förderung ist eine Annahme. Der Rechner prüft keine Förderberechtigung.</p></details>
+      <details class="faq-item"><summary>Erhalte ich ein verbindliches Angebot?</summary><p>Nein. PV-Angebote24 ist ein Informationsangebot und vermittelt derzeit keine Wärmepumpenangebote. Für die Auslegung und einen verbindlichen Preis ist ein Fachbetrieb erforderlich.</p></details>
+    </div></section>
   </main>
   <footer class="site-footer"><div class="footer-inner"><div>© 2026 PV-Angebote24</div><div><a href="mailto:kontakt@pv-angebote24.de">Kontakt</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></div></div></footer>
 </body>
