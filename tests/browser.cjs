@@ -165,6 +165,26 @@ async function main() {
     assert.equal(response.status(),200,"Missing page: "+route);
     assert.ok(await page.locator(".nav-links a").count()>0,"No navigation links: "+route);
   }
+  // Independent heat pump calculator; no real form submission or PV data sharing.
+  for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+    await page.setViewportSize(viewport);
+    await page.goto(origin+"/waermepumpe/");
+    assert.equal(await page.locator("#pvCalculator").count(),0);
+    await page.locator('#hpCalculator button[type="submit"]').click();
+    assert.match(await page.locator("#hpResult").innerText(),/6\.000 kWh\/Jahr/);
+    assert.match(await page.locator("#hpResult").innerText(),/Jährliche Ersparnis/);
+    assert.equal(await page.locator("#hpResult").getAttribute("role"),"status");
+    await page.locator("#hp-electricityPrice").fill("1");
+    assert.match(await page.locator("#hpResult").innerText(),/erneut berechnen/);
+    await page.locator('#hpCalculator button[type="submit"]').click();
+    assert.match(await page.locator("#hpResult").innerText(),/Jährliche Mehrkosten/);
+    assert.match(await page.locator("#hpResult").innerText(),/Keine/);
+    await page.locator("#hp-jaz").fill("0");
+    await page.locator('#hpCalculator button[type="submit"]').click();
+    assert.equal(await page.locator("#hpResult").getAttribute("role"),"alert");
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,"Heat pump page must fit viewport");
+    await page.screenshot({path:"test-artifacts/heat-pump-"+viewport.width+".png",fullPage:true});
+  }
   assert.deepEqual(errors,[],"No JavaScript runtime errors");
   console.log("Browser-Checks OK: mobile menu, page navigation, PV inputs, calculation, storage and lead handoff.");
 }
