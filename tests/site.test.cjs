@@ -235,3 +235,17 @@ test("storage option labels always describe their own capacities", () => {
     for (const option of result.options) assert.equal(option.estimatedCost, option.capacity * 850 + 600);
   }
 });
+
+test("Aroundhome placement keeps its original sponsored tracking link and consistent copy", () => {
+  const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+  const costs = read("solaranlage-kosten/index.html");
+  assert.match(costs, /id="angebote"/);
+  assert.match(costs, /Werbelink: Der Partner kann uns eine Provision zahlen\. Für Sie entstehen keine Mehrkosten\./);
+  assert.match(costs, /href="https:\/\/www\.awin1\.com\/cread\.php\?awinmid=68536&amp;awinaffid=3179054&amp;clickref=pv24-kosten" rel="sponsored nofollow noopener"/);
+  assert.match(read("index.html"), /href="solaranlage-kosten\/#angebote"/);
+  assert.match(read("datenschutz.html"), /über das Partnernetzwerk Awin zu Aroundhome weitergeleitet/);
+  assert.match(read("danke.html"), /Ihre Anmeldung ist keine Angebotsanfrage/);
+  for (const file of ["index.html", "datenschutz.html", "photovoltaik-vergleich/index.html", "danke.html"]) {
+    assert.doesNotMatch(read(file), /keine bezahlten Partner|keine Partnerlinks|Falls Partner-Tracking|vermittelt [^<.]{0,40}keine Anfragen/i);
+  }
+});
